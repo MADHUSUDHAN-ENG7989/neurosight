@@ -1,0 +1,32 @@
+**/node_modules
+**/__pycache__
+**/.git
+**/.venv
+**/venv
+frontend/dist
+backend/uploads
+data
+*.log
+.env
+.env.*
+!.env.example
+
+# Exclude notebooks and large dev-only files
+**/*.ipynb
+generate_colab_nb.py
+
+# Exclude non-essential model artifacts (keep only weight files + configs)
+model/**/*.csv
+model/**/*.png
+model/**/*.jpg
+model/pdscnn_standalone_v3/pdscnn_best.pth
+model/pdscnn_standalone_v3/pdscnn_ema.pth
+model/vit_finetuned/extracted_plots
+model/vit_finetuned/vit_arch_cache
+model/brain_tumor_clahe_shap.ipynb
+
+# Dev/scratch files
+tmp_predict.py
+utils/
+docs/
+deploy/
