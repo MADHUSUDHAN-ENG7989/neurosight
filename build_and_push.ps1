@@ -1,7 +1,7 @@
 # PowerShell Script to Build and Push Docker Images to Docker Hub
 
 param (
-    [string]$DockerUser = "",
+    [string]$DockerUser = "madhusudhanchilumula",
     [string]$Tag = "latest"
 )
 
@@ -44,7 +44,7 @@ docker login
 
 # Build Backend Image
 Write-Host "`n[3/5] Building Backend Docker Image ($BackendImage)..." -ForegroundColor Green
-docker build -t $BackendImage ./backend
+docker build -f backend/Dockerfile -t $BackendImage .
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Failed to build backend image."
     exit 1
@@ -52,7 +52,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # Build Frontend Image
 Write-Host "`n[4/5] Building Frontend Docker Image ($FrontendImage)..." -ForegroundColor Green
-docker build -t $FrontendImage ./frontend
+docker build -f frontend/Dockerfile -t $FrontendImage .
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Failed to build frontend image."
     exit 1

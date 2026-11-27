@@ -12,10 +12,11 @@ WORKDIR /app
 COPY backend/package*.json ./
 RUN npm ci --omit=dev
 
+COPY backend/requirements.txt ./
+RUN pip install --no-cache-dir --break-system-packages --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
 COPY backend/ ./
 COPY model /model
-
-RUN pip install --no-cache-dir --break-system-packages -r requirements.txt
 
 ENV MODEL_DIR=/model
 ENV PORT=5000

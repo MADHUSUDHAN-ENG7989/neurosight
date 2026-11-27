@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: ${DOCKER_USER:-yourdockerhubusername}/neurosight-backend:latest
+    image: ${DOCKER_USER:-madhusudhanchilumula}/neurosight-backend:latest
     ports:
       - "5000:5000"
     environment:
@@ -24,7 +24,7 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
-    image: ${DOCKER_USER:-yourdockerhubusername}/neurosight-frontend:latest
+    image: ${DOCKER_USER:-madhusudhanchilumula}/neurosight-frontend:latest
     ports:
       - "80:80"
     depends_on:
